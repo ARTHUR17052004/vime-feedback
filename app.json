@@ -1,17 +1,20 @@
 {
   "expo": {
-    "name": "vime-feedback",
+    "name": "VIME Feedback",
     "slug": "vime-feedback",
+    "scheme": "vimefeedback",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "br.edu.pucgoias.vimefeedback"
     },
     "android": {
+      "package": "br.edu.pucgoias.vimefeedback",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0F5C55",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -20,6 +23,22 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-sqlite",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "O VIME Feedback usa a câmera para ler o QR Code da sua kitnet e fotografar problemas."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "O VIME Feedback acessa suas fotos para anexá-las às solicitações.",
+          "cameraPermission": "O VIME Feedback usa a câmera para fotografar problemas na kitnet."
+        }
+      ]
+    ]
   }
 }
